@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Central de Relacionamentos | Grupo Vamooh</title>
+<meta name="claude:search" content="Painel de relacionamentos comerciais. Escolha uma marca da carteira e veja a rede entre anunciante, agência, planejadora e catalisador, com conexões ativas e a construir. Visual claro, off-white com magenta e verde, em Montserrat. Também chamado de mapa de relacionamentos ou rede de contatos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4EF;--alt:#ECEBE3;--ink:#111;--mut:#5b5d54;--line:#C9CCBF;--mag:#C6226F;--grn:#BED530}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+.eb{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--mag);letter-spacing:.02em}
+.eb:before{content:"";width:4px;height:18px;background:var(--grn)}
+h1{font-weight:900;text-transform:uppercase;font-size:clamp(26px,4.6vw,46px);line-height:1.04;margin:10px 0 10px;max-width:20ch}
+.lede{color:var(--mut);max-width:68ch;margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;margin-bottom:12px}
+.ctl label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:3px}
+select,input{font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:200px}
+select:focus,input:focus{outline:2px solid var(--mag);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{font:inherit;font-size:12px;font-weight:500;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--mag)}
+svg{width:100%;height:auto;display:block}
+.n rect{fill:#fff;stroke:var(--line);stroke-width:1.5}
+.n.on rect{fill:#F3F7D6;stroke:#8fa31a}
+.n.pk rect{fill:var(--mag);stroke:var(--mag)}
+.n.gap rect{stroke-dasharray:6 4}
+.n.ins rect{fill:#FBE6F0;stroke:var(--mag)}
+.r{font-size:12px;font-weight:600;fill:var(--mut)}.nm{font-size:15px;font-weight:900;fill:var(--ink)}.sb{font-size:12px;font-weight:400;fill:var(--mut)}
+.pk .r,.pk .nm,.pk .sb{fill:#fff}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{width:120px;font-weight:600;color:var(--mut)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--grn);color:#111}.ga{background:#fff;border:1px solid var(--mag);color:var(--mag)}
+h2{font-weight:900;text-transform:uppercase;font-size:18px;margin:28px 0 8px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.foot b{color:var(--mag)}
+@media(max-width:600px){td:first-child{width:90px}.pill{font-size:10px}}
+</style></head><body><div class="wrap">
+<div class="eb">Grupo Vamooh · Carteira Carolina Cardoso</div>
+<h1>Central de relacionamentos</h1>
+<p class="lede">Quem está conectado a cada marca: anunciante, agência, planejadora e catalisador. Onde a linha está tracejada, ainda falta construir a relação.</p>
+<div class="panel">
+<div class="ctl">
+<div><label for="seg">Segmento</label><select id="seg"></select></div>
+<div><label for="sel">Anunciante</label><select id="sel"></select></div>
+<div><label for="pl">Planejadora</label><input id="pl" placeholder="Nome da planejadora"></div>
+<div><label for="ca">Catalisador</label><input id="ca" placeholder="Pessoa que conecta as partes"></div>
+</div>
+<div class="chips" id="quick"></div>
+<svg id="svg" viewBox="0 0 680 400" role="img" aria-label="Rede de relacionamento da Carolina Cardoso"></svg>
+<table id="list"></table>
+<div id="ct" style="margin-top:16px"></div>
+</div>
+<h2>Agências com mais marcas</h2>
+<div class="chips" id="grp"></div>
+<div class="foot">Fonte: planilha Carteira de Clientes de 20/08/2026. <b>Planejadora e catalisador</b> não constam na planilha e são preenchidos à mão; ficam salvos apenas neste navegador. Versão sem e-mails e telefones, própria para publicação aberta.</div>
+</div>
+<script>
+const RAW="1Xbet;;;Bet;;;|Ademicon;Gpac;Vitoria,Larissa;Varejo;SP;;|Afya - Unigranrio;Next - Silvio;Filipe;Educação;RJ;;|Airbnb;Wpp;;Varejo;SP;;|Alamo;Mrs - Rafa;Leandro;Automotivo;RJ;;|Americanas;Suno - Nan;Erika;Varejo;RJ;;|Amoedo;Simas Consultoria;;Varejo;RJ;;|Apple;Tbwa;Juliano;Telefonia;SP;;|Arezzo;Fbiz;;Moda;SP;;|Azzurra;Direto;Sinval;Automotivo;RJ;;|Bet Do Milhão;;;Bet;;;|Bet7;;;Bet;;;|Betpass;;;Bet;;;|Bike Lev;Direto;Bruno,Anelize;Automotivo;RJ;;|Bradesco Seguros;Almapp;Bibi;Seguro;SP;;|Brasas;Campo;Peter,Laiza;Educação;RJ;;|Buona Pesca;Marcela;;Alimentício;RJ;;|Burger King;Sw - Sanny;Zamp;Alimentício;SP;;|C6 Bank;tech e soul;Vinicius;Banco;SP;;|Casa & Video;Next - Silvio;Laura Autran;Varejo;RJ;;|Cbet;;;Bet;;;|Cemeru;Gui - da Gema;Hudson Vilela;Saúde;RJ;;|Centauro;;Italo;Varejo;SP;;|Chatuba;Jlg - Paulo;;Varejo;RJ;;|Chilli Beans;;Robson;Beleza;SP;;|Cielo;Almapp;;Banco;SP;;|Cimed;Lovely;Isabela;Varejo;SP;;|Danone;Vml  - Be 180;;Alimentício;SP;;|Davene;;Patricia;Beleza;SP;;|Di Santinni;;Alice;Varejo;RJ;;|Diageo;Almapp - Estalo;;Bebida;SP;;|Dr Aposenta;Direto;Raquel;Saúde;SP;;|Dr Consulta;Be 180 - daxx;;Saúde;SP;;|Elgin;Altermark - Vinicius;;Varejo;SP;;|Equinor;Wm;Glicia;Óleo e gás;RJ;;|Eudora;We;;Beleza;SP;;|Flabet;;;Bet;;;|FQM;Eyxo;Gabriela Ricca;Saúde;SP;;|Frescatto;Aquario 2;Livia,Gabriela;Varejo;RJ;;|GaleraBet;;;Bet;;;|General Mills;DAVID - karina takara;Fabiola Menezes de Paula;Varejo;SP;;|Gingabet;;;Bet;;;|Grendene - Ipanema;Almapp;;Varejo;SP;;|Grupo Ferrero;Talent;;Alimentício;SP;;|Grupo SBT;Direto;Rodrigo;Comunicação;SP;;|Guaracamp;Joao;Daniela;Bebida;RJ;;|Guaravita;Direto;Priscilla;Bebida;RJ;;|Habib's;Chico;;Alimentício;SP;;|Happn;Direto;Gleice,Isadora;App de relacionamento;SP;;|Huggies;AFRICA/ kimberly;;Saúde;SP;;|IGUÁ;Frog;Gabriela;;RJ;;|IMM - Rio Open;Direto;;Evento;RJ;;|Ipiranga;Almapp;Thays;Óleo e gás;RJ / SP;;|Klini Saude;Midia 1;Carol;Saúde;RJ;;|KTO;;;Bet;;;|Light;Ana Couto - Ralph;Raphael,Sabrina;;RJ;;|Lupin (Medquímica);;;Saúde;SP;;|Mackenzie;Jota Com;Rogerio;Educação;RJ;;|Maracap;;;Bet;;;|Mary Kay;Pace;;Beleza;;;|Mastercard;Wagner Omc;;;SP;;|Medlevenshon;1121 - Janice;;Saúde;RJ;;|Medley;Publicis;Fausto;Saúde;SP;;|Medsenior;Direto;Eduardo;Saúde;RJ;;|Mega Matte;Direto;;Alimentício;SP;;|Meta - Facebook;Talent;;App;SP;;|Motiva;Talent/ Fsb;;Automotivo;SP;;|Moto Chefe;Direto;Henrique,Eduarda;Automotivo;RJ;;|Mr Cat;;Mariana;Loja;RJ;;|O Bom Atacadão;Direto;;Varejo;RJ;;|Obramax;Daxx - Vini;Fredson;Varejo;RJ;;|Oleybet;;;Bet;;;|OLX;Almapp - Victor;Florence,Julio;Varejo;SP;;|Open English;;;Educação;SP;;|Oticas Carol;Almapp - Victor;;Varejo;SP;;|PagBank;Artplan - Carol Alves;Rapahel Farias,Matheus;Banco;SP;;|PETZ;Direto;;Pet;SP;;|PH;Brick - Paloma;;Educação;RJ;;|Piffer;Direto;Jorge;Automotivo;SP;;|Piracanjuba;Almapp - Victor;Amanda;Alimentício;SP;;|Pixbet;;;Bet;;;|Prevent Senior;Direto;Carlos;Saúde;SP;;|PRIO;Direto;Felipe Pessoa;Óleo e gás;RJ;;|PUC;Ana Couto - Marcelle;Bruno;Educação;RJ;;|Quinto Andar;Fbiz - Andre;Ju Romano;Varejo;SP;;|Raiz Educação;Direto;Diego Soares;Educação;RJ;;|Rappi;;Luisa;App;SP;;|Rede Economia;Amanda - Yxe;Paulo;Alimentício;RJ;;|Rio Mais Saneamento;Direto;Tamara;Saneamento;RJ;;|Sanofi;;;Saúde;SP;;|Santander;Publicis - Will;Guilherme Bernardes;Banco;SP;;|Shein;Ref+;Rodrigo;Vestuário;SP;;|Sicredi;Suno - Ricardo;Rogerio;Varejo;SP;;|Sinaf;Sergio de Paula;;Seguro;RJ;;|Super Compra;Direto;Andreia,Kamila;Alimentício;RJ;;|Super Rede Supermercados;Direto;Camila;Alimentício;RJ;;|TACO;;Gabriel;Loja;RJ;;|Ternium;Fsb - Jota;Roberto;Varejo;RJ;;|TikTok;Publicis;Bruno Novato;App;SP;;|Tinder;Gut;Mafe Zanusso;App;SP;;|Três Corações;Galeria;Anderson;Bebida;SP;;|Universidade castelo branco;Direto;Joao,Janaina;Educação;RJ;;|UVA;Propeg;Eliska;Educação;RJ;;|VALE;Africa/Omc - Haroldo;Paula;Óleo e gás;RJ / SP;;|Vibra;Africa/Omc;Paula,Vanessa;Óleo e gás;RJ / SP;;|Wide Care;Direto;Arthur;Beleza;RJ;;|Wizard;Direto;Natalia;Educação;RJ;;|Yamaha;Almapp;;Automotivo;RJ;;|YES;Direto;Bia;Educação;RJ;;";
+const D=RAW.split("|").map(s=>{const p=s.split(";");return{b:p[0],a:p[1],c:p[2]?p[2].split(","):[],s:p[3]||"Sem segmento",p:p[4],e:p[5]?p[5].split(","):[],t:p[6]||""}});
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const grp=a=>!a?"":a.split(/ - |\//)[0].trim().toUpperCase();
+let shown=false,lastB="";let store={};try{store=JSON.parse(localStorage.getItem("cr_roles")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("cr_roles",JSON.stringify(store))}catch(e){}};
+const segs=[...new Set(D.map(x=>x.s))].sort((a,b)=>a.localeCompare(b,"pt"));
+{const o=document.createElement("option");o.value="";o.textContent="Todos ("+D.length+")";$("seg").appendChild(o);segs.forEach(g=>{const o=document.createElement("option");o.value=g;o.textContent=g+" ("+D.filter(x=>x.s===g).length+")";$("seg").appendChild(o)})}
+function fill(keep){const sv=$("seg").value;$("sel").innerHTML="";D.forEach((x,i)=>{if(sv&&x.s!==sv)return;const o=document.createElement("option");o.value=i;o.textContent=x.b;$("sel").appendChild(o)});if(keep!=null&&[...$("sel").options].some(o=>+o.value===keep))$("sel").value=keep}
+function pick(n){$("seg").value="";fill();$("sel").value=idx(n);render()}
+$("seg").onchange=()=>{fill();render()};
+const idx=n=>D.findIndex(x=>x.b===n);
+const cp=(t,b)=>{try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiado"},()=>{b.textContent="Selecione e copie"})}catch(e){b.textContent="Selecione e copie"}};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+function node(c,x,y,w,h,r,n,s){return `<g class="n ${c}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text class="r" x="${x+w/2}" y="${y+20}" text-anchor="middle">${r}</text><text class="nm" x="${x+w/2}" y="${y+43}" text-anchor="middle">${esc(n)}</text><text class="sb" x="${x+w/2}" y="${y+63}" text-anchor="middle">${esc(s)}</text></g>`}
+function ln(a,b,c,d,on){return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${on?'#C6226F':'#9a9c92'}" stroke-width="${on?2.4:1.4}"${on?'':' stroke-dasharray="5 5"'}/>`}
+function render(){
+ const x=D[+$("sel").value],st=store[x.b]||{pl:"",ca:""};
+ if(document.activeElement!==$("pl"))$("pl").value=st.pl||"";if(document.activeElement!==$("ca"))$("ca").value=st.ca||"";
+ const dir=x.a==="Direto",noAg=!x.a,an=x.c.length>0,ag=!!x.a&&!dir,pl=!!(st.pl||"").trim(),ca=!!(st.ca||"").trim();
+ const s=[ln(250,68,430,68,an&&ag),ln(540,106,540,294,ag&&ca),ln(430,332,250,332,ca&&pl),ln(140,294,140,106,pl&&an),
+ ln(265,196,200,106,an),ln(415,196,480,106,ag),ln(265,204,200,294,pl),ln(415,204,480,294,ca)];
+ s.push(node("pk",265,170,150,64,"Executiva","Carolina Cardoso","Grupo Vamooh"));
+ s.push(node(an?"on":"gap",30,30,220,76,"Anunciante",cut(x.b,22),an?cut(x.c.join(", "),30):"Sem contato nomeado"));
+ s.push(node(ag?"on":"gap",430,30,220,76,"Agência",noAg?"Sem agência":dir?"Direto":cut(x.a,22),noAg?"A mapear":dir?"Sem intermediário":"Agência da marca"));
+ s.push(node(pl?"ins":"gap",30,294,220,76,"Planejadora",pl?cut(st.pl,22):"A mapear",pl?"Informada por você":"Não consta na planilha"));
+ s.push(node(ca?"ins":"gap",430,294,220,76,"Catalisador",ca?cut(st.ca,22):"A mapear",ca?"Informado por você":"Defina quem conecta"));
+ $("svg").innerHTML=s.join("");
+ const R=[["Anunciante",an,an?"Contatos: "+x.c.join(", "):"Sem contato nomeado. Descobrir quem decide na marca.",x.s+(x.p?" · "+x.p:"")],
+ ["Agência",ag,dir?"Marca direta: relação com o próprio anunciante.":noAg?"Sem agência registrada. Descobrir quem atende a marca.":x.a,""],
+ ["Planejadora",pl,pl?st.pl:"Não consta na planilha. Informe quem planeja mídia para esta marca.",""],
+ ["Catalisador",ca,ca?st.ca:"Informe quem destrava a decisão entre as partes.",""]];
+ if(lastB!==x.b){shown=false;lastB=x.b}
+ $("list").innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[2])}${r[3]?`<br><span style="color:#5b5d54;font-size:12px">${esc(r[3])}</span>`:""}</td><td style="width:120px;text-align:right"><span class="pill ${r[1]?'ok':'ga'}">${r[1]?"Conexão ativa":"A construir"}</span></td></tr>`).join("");
+ const c0=$("list").rows[0].cells[1];
+ if(an){c0.innerHTML="Contatos: "+x.c.map(n=>`<button class="chip cn" style="margin:0 4px 4px 0">${esc(n)}</button>`).join("")+`<br><span style="color:#5b5d54;font-size:12px">${esc(x.s+(x.p?" · "+x.p:""))}</span>`;
+  c0.querySelectorAll(".cn").forEach(b=>b.onclick=()=>{shown=!shown;showCt(x)})}
+ showCt(x);
+}
+function showCt(x){
+ const el=$("ct");el.innerHTML="";return;
+ el.innerHTML=`<div style="background:#F5F4EF;border:1px solid #C9CCBF;border-radius:8px;padding:12px 14px"><div style="font-weight:600;font-size:12px;color:#5b5d54;margin-bottom:6px">E-mails e telefone de ${esc(x.b)} na planilha (anunciante e agência juntos; não dá para separar por pessoa)</div>`+(x.e.length||x.t?`<div style="font-size:14px;word-break:break-all">${x.e.length?x.e.map(esc).join("<br>"):"<span style='color:#5b5d54'>Sem e-mail</span>"}</div><div style="font-size:14px;margin-top:8px">${x.t?"Tel.: "+esc(x.t):"<span style='color:#5b5d54'>Sem telefone</span>"}</div>${x.e.length?`<button class="chip" id="cpb" style="margin-top:10px">Copiar e-mails</button>`:""}`:`<div style="font-size:14px;color:#5b5d54">Nenhum e-mail ou telefone na planilha para esta marca.</div>`)+`</div>`;
+ if($("cpb"))$("cpb").onclick=e=>cp(x.e.join("; "),e.target);
+}
+function setRole(k,v){const b=D[+$("sel").value].b;store[b]=store[b]||{pl:"",ca:""};store[b][k]=v;save();render()}
+$("pl").oninput=e=>setRole("pl",e.target.value);$("ca").oninput=e=>setRole("ca",e.target.value);$("sel").onchange=render;
+["OLX","Santander","Vibra","PRIO","Ademicon","Medley"].forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.onclick=()=>pick(n);$("quick").appendChild(b)});
+const G={};D.forEach(x=>{const g=grp(x.a);if(g&&g!=="DIRETO")(G[g]=G[g]||[]).push(x)});
+Object.entries(G).sort((a,b)=>b[1].length-a[1].length).slice(0,8).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip";b.textContent=k+" · "+v.length+" marcas, "+v.filter(m=>m.c.length).length+" com contato";b.onclick=()=>{pick((v.find(m=>m.c.length)||v[0]).b);window.scrollTo({top:0,behavior:"smooth"})};$("grp").appendChild(b)});
+fill();$("sel").value=idx("OLX");render();
+</script></body></html>

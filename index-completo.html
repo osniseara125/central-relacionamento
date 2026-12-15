@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Central de Relacionamentos | Grupo Vamooh</title>
+<meta name="claude:search" content="Painel de relacionamentos comerciais. Escolha uma marca da carteira e veja a rede entre anunciante, agência, planejadora e catalisador, com conexões ativas e a construir. Visual claro, off-white com magenta e verde, em Montserrat. Também chamado de mapa de relacionamentos ou rede de contatos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F4EF;--alt:#ECEBE3;--ink:#111;--mut:#5b5d54;--line:#C9CCBF;--mag:#C6226F;--grn:#BED530}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+.eb{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:var(--mag);letter-spacing:.02em}
+.eb:before{content:"";width:4px;height:18px;background:var(--grn)}
+h1{font-weight:900;text-transform:uppercase;font-size:clamp(26px,4.6vw,46px);line-height:1.04;margin:10px 0 10px;max-width:20ch}
+.lede{color:var(--mut);max-width:68ch;margin:0 0 22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;margin-bottom:12px}
+.ctl label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:3px}
+select,input{font:inherit;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-width:200px}
+select:focus,input:focus{outline:2px solid var(--mag);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chip{font:inherit;font-size:12px;font-weight:500;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--mag)}
+svg{width:100%;height:auto;display:block}
+.n rect{fill:#fff;stroke:var(--line);stroke-width:1.5}
+.n.on rect{fill:#F3F7D6;stroke:#8fa31a}
+.n.pk rect{fill:var(--mag);stroke:var(--mag)}
+.n.gap rect{stroke-dasharray:6 4}
+.n.ins rect{fill:#FBE6F0;stroke:var(--mag)}
+.r{font-size:12px;font-weight:600;fill:var(--mut)}.nm{font-size:15px;font-weight:900;fill:var(--ink)}.sb{font-size:12px;font-weight:400;fill:var(--mut)}
+.pk .r,.pk .nm,.pk .sb{fill:#fff}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{width:120px;font-weight:600;color:var(--mut)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--grn);color:#111}.ga{background:#fff;border:1px solid var(--mag);color:var(--mag)}
+h2{font-weight:900;text-transform:uppercase;font-size:18px;margin:28px 0 8px}
+.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.foot b{color:var(--mag)}
+@media(max-width:600px){td:first-child{width:90px}.pill{font-size:10px}}
+</style></head><body><div class="wrap">
+<div class="eb">Grupo Vamooh · Carteira Carolina Cardoso</div>
+<h1>Central de relacionamentos</h1>
+<p class="lede">Quem está conectado a cada marca: anunciante, agência, planejadora e catalisador. Onde a linha está tracejada, ainda falta construir a relação.</p>
+<div class="panel">
+<div class="ctl">
+<div><label for="seg">Segmento</label><select id="seg"></select></div>
+<div><label for="sel">Anunciante</label><select id="sel"></select></div>
+<div><label for="pl">Planejadora</label><input id="pl" placeholder="Nome da planejadora"></div>
+<div><label for="ca">Catalisador</label><input id="ca" placeholder="Pessoa que conecta as partes"></div>
+</div>
+<div class="chips" id="quick"></div>
+<svg id="svg" viewBox="0 0 680 400" role="img" aria-label="Rede de relacionamento da Carolina Cardoso"></svg>
+<table id="list"></table>
+<div id="ct" style="margin-top:16px"></div>
+</div>
+<h2>Agências com mais marcas</h2>
+<div class="chips" id="grp"></div>
+<div class="foot">Fonte: planilha Carteira de Clientes de 20/08/2026. <b>Planejadora e catalisador</b> não constam na planilha e são preenchidos à mão; ficam salvos apenas neste navegador. Esta página contém e-mails e telefones de clientes: uso interno, compartilhe só com quem precisa. Os e-mails misturam anunciante e agência; a planilha não diz de quem é cada um.</div>
+</div>
+<script>
+const RAW="1Xbet;;;Bet;;;|Ademicon;Gpac;Vitoria,Larissa;Varejo;SP;vitoria.piazzetta@ademicon.com.br,daniele.mazepa@ademicon.com.br,vinicius.provenzano@ademicon.com.br,aldebaran.campos@grupogpac.com.br,rejane.lemes@grupogpac.com.br,leonardo.negraes@grupogpac.com.br,isabella.post@grupogpac.com.br,eduardo.munoz@grupogpac.com.br,anna.oliveira@grupogpac.com.br;(41) 99978-0318|Afya - Unigranrio;Next - Silvio;Filipe;Educação;RJ;felipe.trodrigues@afya.com.br;21 98102-4473|Airbnb;Wpp;;Varejo;SP;paula.pastori@wppmedia.com,edney.gomes@wppmedia.com;|Alamo;Mrs - Rafa;Leandro;Automotivo;RJ;rafael@mrsmidias.com.br;21 99780-1765|Americanas;Suno - Nan;Erika;Varejo;RJ;erika.mattos@americanas.io,nancy.vergara@sunocreators.com;21 98131-4197|Amoedo;Simas Consultoria;;Varejo;RJ;renato@simasconsultoria.com,rafaela.guimaraes@amoedo.com.br,roberto.ferro@amoedo.com.br;21 97474-8800|Apple;Tbwa;Juliano;Telefonia;SP;fernando.moschini@mediaartslab.com;|Arezzo;Fbiz;;Moda;SP;marcus.justino@fbiz.com.br,alessandra.kominkiewicz@fbiz.com.br,raquel.protetti@fbiz.com.br;|Azzurra;Direto;Sinval;Automotivo;RJ;;31 9206-2630|Bet Do Milhão;;;Bet;;;|Bet7;;;Bet;;;|Betpass;;;Bet;;;|Bike Lev;Direto;Bruno,Anelize;Automotivo;RJ;;|Bradesco Seguros;Almapp;Bibi;Seguro;SP;caue.martini@omc.com;|Brasas;Campo;Peter,Laiza;Educação;RJ;priscila@ocampo.com.br,aguiar@ocampo.com.br,laiza@brasas.com;|Buona Pesca;Marcela;;Alimentício;RJ;;VIROU GRUPO JBS|Burger King;Sw - Sanny;Zamp;Alimentício;SP;saulo.faria@zamp.com.br;11 98185-603|C6 Bank;tech e soul;Vinicius;Banco;SP;vinicius.godoy@c6bank.com,vitor.hoffmann@techandsou.com.br,rmarlene.quissola@techandsoul.com.br,rafaela.fernandes@techandsou.com.br,ricardo.agar@techandsou.com.br;|Casa & Video;Next - Silvio;Laura Autran;Varejo;RJ;;21 99649-207|Cbet;;;Bet;;;|Cemeru;Gui - da Gema;Hudson Vilela;Saúde;RJ;comunicacao@cemeru.com;969341728|Centauro;;Italo;Varejo;SP;itallo.marques@centauro.com.br;|Chatuba;Jlg - Paulo;;Varejo;RJ;midia@jlgpublicidade.com.br;21 97448-7107|Chilli Beans;;Robson;Beleza;SP;marketing@chillibeans.com.br;11 95140-6790|Cielo;Almapp;;Banco;SP;bruna.raissa@omc.com;|Cimed;Lovely;Isabela;Varejo;SP;graziela.luloian@monks.com,alan.souza@monks.com,andre.santos@monks.com,lucas.silva@monks.com,luis.cunha@monks.com,miguel.filho@monks.com;|Danone;Vml  - Be 180;;Alimentício;SP;;11 98681-9762|Davene;;Patricia;Beleza;SP;pcavalcanti@davenecasakm.com.br;|Di Santinni;;Alice;Varejo;RJ;alicemorlando@hotmail.com;11 99415-447|Diageo;Almapp - Estalo;;Bebida;SP;sheila.uyeda@omc.com;|Dr Aposenta;Direto;Raquel;Saúde;SP;raquel.cunha@draposenta.com.br;|Dr Consulta;Be 180 - daxx;;Saúde;SP;camilla.gomes@daxx.com.br,vinicius.vilela@daxx.com.br,atendimento@drconsulta.com;(81) 99975-4165|Elgin;Altermark - Vinicius;;Varejo;SP;;|Equinor;Wm;Glicia;Óleo e gás;RJ;;|Eudora;We;;Beleza;SP;midia.eudora@we.com.br,mikaelen.oliveira@we.com.br;|Flabet;;;Bet;;;|FQM;Eyxo;Gabriela Ricca;Saúde;SP;;|Frescatto;Aquario 2;Livia,Gabriela;Varejo;RJ;gabriela.ximenes@frescatto.com,livia.comunicacao@frescatto.com,marcela@cavallerocomunicacao.com.br;21 99397-1810|GaleraBet;;;Bet;;mikaelen.oliveira@we.com.br;|General Mills;DAVID - karina takara;Fabiola Menezes de Paula;Varejo;SP;;|Gingabet;;;Bet;;;|Grendene - Ipanema;Almapp;;Varejo;SP;tatiana.silva@omc.com,lucas.gimenez@omc.com,isadora.camboim@pace.ag;|Grupo Ferrero;Talent;;Alimentício;SP;camilla.fonseca@talent.com.br;|Grupo SBT;Direto;Rodrigo;Comunicação;SP;lauramartins@sbt.com.br,rodrigonascimento@sbt.com.br,alinebonatti@sbt.com.br;|Guaracamp;Joao;Daniela;Bebida;RJ;joaomaiolino@guaracamp.com.br;21 97107-0391|Guaravita;Direto;Priscilla;Bebida;RJ;pbarros@guaravita.com.br;98559-0426|Habib's;Chico;;Alimentício;SP;ancelmo.junior@habibs.com.br,eduardo.bacchi@habibs.com.br,chicopreto@chicooh.black;|Happn;Direto;Gleice,Isadora;App de relacionamento;SP;gleice.nascimento@happn.fr,isadora.azevedo@happnambassadeur.com;|Huggies;AFRICA/ kimberly;;Saúde;SP;;|IGUÁ;Frog;Gabriela;;RJ;midiasoff@agenciafrog.com.br;21 96629-1521|IMM - Rio Open;Direto;;Evento;RJ;fabianne.fernandes@immbr.com,murilo.torres@immbr.com;|Ipiranga;Almapp;Thays;Óleo e gás;RJ / SP;thays.s@ipiranga.ipiranga,tatiana.silva@omc.com,lucas.gimenez@omc.com;21 99314-4346|Klini Saude;Midia 1;Carol;Saúde;RJ;;|KTO;;;Bet;;;|Light;Ana Couto - Ralph;Raphael,Sabrina;;RJ;sabrina.uzeda@light.com.br,mvillar@anacouto.com.br;21 99981-2936|Lupin (Medquímica);;;Saúde;SP;;|Mackenzie;Jota Com;Rogerio;Educação;RJ;rogerio.andrade@mackenzie.br,nucom.rio@mackenzie.br;21 99959-2720|Maracap;;;Bet;;;|Mary Kay;Pace;;Beleza;;joaopaulo@herogroup.com.br;|Mastercard;Wagner Omc;;;SP;wagner.dias@omc.com;|Medlevenshon;1121 - Janice;;Saúde;RJ;janice@onzevinteum.com.br;|Medley;Publicis;Fausto;Saúde;SP;;|Medsenior;Direto;Eduardo;Saúde;RJ;marketing@medsenior.com.br;|Mega Matte;Direto;;Alimentício;SP;;|Meta - Facebook;Talent;;App;SP;thais.libanio@talent.com.br,erick.correa@talent.com.br;|Motiva;Talent/ Fsb;;Automotivo;SP;jozy.sabry@talent.com.br,sara.alves@talent.com.br;|Moto Chefe;Direto;Henrique,Eduarda;Automotivo;RJ;;21 99888-0478|Mr Cat;;Mariana;Loja;RJ;mariana.duzanowski@mrcat.com.br;|O Bom Atacadão;Direto;;Varejo;RJ;marketing@emanuelcenter.com;|Obramax;Daxx - Vini;Fredson;Varejo;RJ;fsouza@obramax.com.br,rssantana@obramax.com.br;11 99628-1584|Oleybet;;;Bet;;;|OLX;Almapp - Victor;Florence,Julio;Varejo;SP;victor.cavalcante@omc.com;|Open English;;;Educação;SP;paula.castilho@openenglish.com,renata.ephigenio@openenglish.com,tetsumi.salazar@openenglish.com;|Oticas Carol;Almapp - Victor;;Varejo;SP;victor.cavalcante@omc.com;|PagBank;Artplan - Carol Alves;Rapahel Farias,Matheus;Banco;SP;carol.alves@artplan.com.br,aranieri@pagbank.com,fmaximo@pagbank.com;11 95106-6008|PETZ;Direto;;Pet;SP;beatriz.wagner@petz.com.br,ana.sousa@petz.com.br,julia.guimaraes@petz.com.br,mkt@cobasi.com.br;|PH;Brick - Paloma;;Educação;RJ;comunicacao@ph.com.br;21 99767-7558|Piffer;Direto;Jorge;Automotivo;SP;;21 97036-1002|Piracanjuba;Almapp - Victor;Amanda;Alimentício;SP;amanda.leao@piracanjuba.com.br;|Pixbet;;;Bet;;;|Prevent Senior;Direto;Carlos;Saúde;SP;carlos.mandarano@preventsenior.com.br;11 96584-2501|PRIO;Direto;Felipe Pessoa;Óleo e gás;RJ;;21 99122-3481|PUC;Ana Couto - Marcelle;Bruno;Educação;RJ;brunoreis@puc-rio.br;|Quinto Andar;Fbiz - Andre;Ju Romano;Varejo;SP;j.romano@quintoandar.com.br,andre.chuma@fbiz.com.br;|Raiz Educação;Direto;Diego Soares;Educação;RJ;diogo.soares@raizeducacao.com.br;21 97308-1725|Rappi;;Luisa;App;SP;luisa.leipnitz@rappi.com;97228-7985|Rede Economia;Amanda - Yxe;Paulo;Alimentício;RJ;;96472-0939|Rio Mais Saneamento;Direto;Tamara;Saneamento;RJ;;21 96453-4731|Sanofi;;;Saúde;SP;;|Santander;Publicis - Will;Guilherme Bernardes;Banco;SP;will.leal@publicis.com.br;|Shein;Ref+;Rodrigo;Vestuário;SP;rodrigo.eimori@shein.com,lnascimento@refmais.com.br;|Sicredi;Suno - Ricardo;Rogerio;Varejo;SP;ricardo.barros@sunocreators.com;11 98415-0303|Sinaf;Sergio de Paula;;Seguro;RJ;;21 99987-4608|Super Compra;Direto;Andreia,Kamila;Alimentício;RJ;kamila@helevabrand.com.br;21 99831-6772|Super Rede Supermercados;Direto;Camila;Alimentício;RJ;mila.bravin.t@hotmail.com;21 98233-9786|TACO;;Gabriel;Loja;RJ;;|Ternium;Fsb - Jota;Roberto;Varejo;RJ;roberto.gonzales@usiminas.com;|TikTok;Publicis;Bruno Novato;App;SP;gustavo.nazarito@publicis.com.br;|Tinder;Gut;Mafe Zanusso;App;SP;guilhermepereira@gut.agency,tatiana@gut.agency;|Três Corações;Galeria;Anderson;Bebida;SP;anderson.spada@3coracoes.com.br,helena.camargo@3coracoes.com.br,jose.messias@3coracoes.com.br,joao.carlstron@3coracoes.com.br;|Universidade castelo branco;Direto;Joao,Janaina;Educação;RJ;joao.oliveira@castelobranco.br;32 8423-4237|UVA;Propeg;Eliska;Educação;RJ;eliska.cardeal@uva.br;21 98115-7185|VALE;Africa/Omc - Haroldo;Paula;Óleo e gás;RJ / SP;paula.silvino@vale.com,haroldo.paro@omc.com;11 97685-3241|Vibra;Africa/Omc;Paula,Vanessa;Óleo e gás;RJ / SP;paulanunes@vibraenergia.com.br,daniela.sarambeli@omc.com,matheus.modesto@omc.com,lais.folsta@omc.com,vickie.gerolomo@omc.com;21 97214-9935|Wide Care;Direto;Arthur;Beleza;RJ;arthurbraga@widicare.com.br;2199436-2510|Wizard;Direto;Natalia;Educação;RJ;;21 99021-3314|Yamaha;Almapp;;Automotivo;RJ;adriana.barros@omc.com,raquel.lima@omc.com;|YES;Direto;Bia;Educação;RJ;beatrizoliveira@grupobdc.com.br;21 97543-5775";
+const D=RAW.split("|").map(s=>{const p=s.split(";");return{b:p[0],a:p[1],c:p[2]?p[2].split(","):[],s:p[3]||"Sem segmento",p:p[4],e:p[5]?p[5].split(","):[],t:p[6]||""}});
+const $=i=>document.getElementById(i);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const grp=a=>!a?"":a.split(/ - |\//)[0].trim().toUpperCase();
+let shown=false,lastB="";let store={};try{store=JSON.parse(localStorage.getItem("cr_roles")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("cr_roles",JSON.stringify(store))}catch(e){}};
+const segs=[...new Set(D.map(x=>x.s))].sort((a,b)=>a.localeCompare(b,"pt"));
+{const o=document.createElement("option");o.value="";o.textContent="Todos ("+D.length+")";$("seg").appendChild(o);segs.forEach(g=>{const o=document.createElement("option");o.value=g;o.textContent=g+" ("+D.filter(x=>x.s===g).length+")";$("seg").appendChild(o)})}
+function fill(keep){const sv=$("seg").value;$("sel").innerHTML="";D.forEach((x,i)=>{if(sv&&x.s!==sv)return;const o=document.createElement("option");o.value=i;o.textContent=x.b;$("sel").appendChild(o)});if(keep!=null&&[...$("sel").options].some(o=>+o.value===keep))$("sel").value=keep}
+function pick(n){$("seg").value="";fill();$("sel").value=idx(n);render()}
+$("seg").onchange=()=>{fill();render()};
+const idx=n=>D.findIndex(x=>x.b===n);
+const cp=(t,b)=>{try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copiado"},()=>{b.textContent="Selecione e copie"})}catch(e){b.textContent="Selecione e copie"}};
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+"…":t;
+function node(c,x,y,w,h,r,n,s){return `<g class="n ${c}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><text class="r" x="${x+w/2}" y="${y+20}" text-anchor="middle">${r}</text><text class="nm" x="${x+w/2}" y="${y+43}" text-anchor="middle">${esc(n)}</text><text class="sb" x="${x+w/2}" y="${y+63}" text-anchor="middle">${esc(s)}</text></g>`}
+function ln(a,b,c,d,on){return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${on?'#C6226F':'#9a9c92'}" stroke-width="${on?2.4:1.4}"${on?'':' stroke-dasharray="5 5"'}/>`}
+function render(){
+ const x=D[+$("sel").value],st=store[x.b]||{pl:"",ca:""};
+ if(document.activeElement!==$("pl"))$("pl").value=st.pl||"";if(document.activeElement!==$("ca"))$("ca").value=st.ca||"";
+ const dir=x.a==="Direto",noAg=!x.a,an=x.c.length>0,ag=!!x.a&&!dir,pl=!!(st.pl||"").trim(),ca=!!(st.ca||"").trim();
+ const s=[ln(250,68,430,68,an&&ag),ln(540,106,540,294,ag&&ca),ln(430,332,250,332,ca&&pl),ln(140,294,140,106,pl&&an),
+ ln(265,196,200,106,an),ln(415,196,480,106,ag),ln(265,204,200,294,pl),ln(415,204,480,294,ca)];
+ s.push(node("pk",265,170,150,64,"Executiva","Carolina Cardoso","Grupo Vamooh"));
+ s.push(node(an?"on":"gap",30,30,220,76,"Anunciante",cut(x.b,22),an?cut(x.c.join(", "),30):"Sem contato nomeado"));
+ s.push(node(ag?"on":"gap",430,30,220,76,"Agência",noAg?"Sem agência":dir?"Direto":cut(x.a,22),noAg?"A mapear":dir?"Sem intermediário":"Agência da marca"));
+ s.push(node(pl?"ins":"gap",30,294,220,76,"Planejadora",pl?cut(st.pl,22):"A mapear",pl?"Informada por você":"Não consta na planilha"));
+ s.push(node(ca?"ins":"gap",430,294,220,76,"Catalisador",ca?cut(st.ca,22):"A mapear",ca?"Informado por você":"Defina quem conecta"));
+ $("svg").innerHTML=s.join("");
+ const R=[["Anunciante",an,an?"Contatos: "+x.c.join(", "):"Sem contato nomeado. Descobrir quem decide na marca.",x.s+(x.p?" · "+x.p:"")],
+ ["Agência",ag,dir?"Marca direta: relação com o próprio anunciante.":noAg?"Sem agência registrada. Descobrir quem atende a marca.":x.a,""],
+ ["Planejadora",pl,pl?st.pl:"Não consta na planilha. Informe quem planeja mídia para esta marca.",""],
+ ["Catalisador",ca,ca?st.ca:"Informe quem destrava a decisão entre as partes.",""]];
+ if(lastB!==x.b){shown=false;lastB=x.b}
+ $("list").innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[2])}${r[3]?`<br><span style="color:#5b5d54;font-size:12px">${esc(r[3])}</span>`:""}</td><td style="width:120px;text-align:right"><span class="pill ${r[1]?'ok':'ga'}">${r[1]?"Conexão ativa":"A construir"}</span></td></tr>`).join("");
+ const c0=$("list").rows[0].cells[1];
+ if(an){c0.innerHTML="Contatos: "+x.c.map(n=>`<button class="chip cn" style="margin:0 4px 4px 0">${esc(n)}</button>`).join("")+`<br><span style="color:#5b5d54;font-size:12px">${esc(x.s+(x.p?" · "+x.p:""))} · toque no nome para ver e-mail e telefone</span>`;
+  c0.querySelectorAll(".cn").forEach(b=>b.onclick=()=>{shown=!shown;showCt(x)})}
+ showCt(x);
+}
+function showCt(x){
+ const el=$("ct");if(!shown){el.innerHTML="";return}
+ el.innerHTML=`<div style="background:#F5F4EF;border:1px solid #C9CCBF;border-radius:8px;padding:12px 14px"><div style="font-weight:600;font-size:12px;color:#5b5d54;margin-bottom:6px">E-mails e telefone de ${esc(x.b)} na planilha (anunciante e agência juntos; não dá para separar por pessoa)</div>`+(x.e.length||x.t?`<div style="font-size:14px;word-break:break-all">${x.e.length?x.e.map(esc).join("<br>"):"<span style='color:#5b5d54'>Sem e-mail</span>"}</div><div style="font-size:14px;margin-top:8px">${x.t?"Tel.: "+esc(x.t):"<span style='color:#5b5d54'>Sem telefone</span>"}</div>${x.e.length?`<button class="chip" id="cpb" style="margin-top:10px">Copiar e-mails</button>`:""}`:`<div style="font-size:14px;color:#5b5d54">Nenhum e-mail ou telefone na planilha para esta marca.</div>`)+`</div>`;
+ if($("cpb"))$("cpb").onclick=e=>cp(x.e.join("; "),e.target);
+}
+function setRole(k,v){const b=D[+$("sel").value].b;store[b]=store[b]||{pl:"",ca:""};store[b][k]=v;save();render()}
+$("pl").oninput=e=>setRole("pl",e.target.value);$("ca").oninput=e=>setRole("ca",e.target.value);$("sel").onchange=render;
+["OLX","Santander","Vibra","PRIO","Ademicon","Medley"].forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.onclick=()=>pick(n);$("quick").appendChild(b)});
+const G={};D.forEach(x=>{const g=grp(x.a);if(g&&g!=="DIRETO")(G[g]=G[g]||[]).push(x)});
+Object.entries(G).sort((a,b)=>b[1].length-a[1].length).slice(0,8).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip";b.textContent=k+" · "+v.length+" marcas, "+v.filter(m=>m.c.length).length+" com contato";b.onclick=()=>{pick((v.find(m=>m.c.length)||v[0]).b);window.scrollTo({top:0,behavior:"smooth"})};$("grp").appendChild(b)});
+fill();$("sel").value=idx("OLX");render();
+</script></body></html>
